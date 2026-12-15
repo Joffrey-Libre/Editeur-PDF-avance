@@ -25,7 +25,7 @@ Le détail, illustré, est dans le **mode d'emploi** (PDF, français et anglais)
    ```
 4. Double-cliquez dessus, ou lancez-le dans un terminal.
 
-Pour mettre à jour : téléchargez la nouvelle version et remplacez l'ancienne.
+Mise à jour : une fois par jour au plus, l'éditeur regarde sur GitHub si une version plus récente existe et l'annonce par un bandeau ; le bouton **Télécharger** récupère le nouveau fichier dans le dossier de votre choix en vérifiant son empreinte, et vous remplacez ensuite l'ancien fichier vous-même. Rien n'est téléchargé sans votre clic, et la vérification se désactive dans « À propos » (F1). Ce système n'existe qu'à partir de la 0.1.14 : avant, téléchargez la nouvelle version à la main.
 
 ## Premier lancement
 
@@ -40,7 +40,6 @@ Testée en machine virtuelle sur Debian 13, Kubuntu 26.04, Mageia 10, Manjaro, o
 ## Ce qui n'est pas inclus
 
 - L'**assistant IA** (réservé à la Boîte à outils complète).
-- La **mise à jour intégrée** : on retélécharge l'AppImage.
 - Le **menu clic droit de Dolphin** : c'est le rôle de la Boîte à outils Dolphin.
 
 ## Sécurité
@@ -52,6 +51,8 @@ Voir [`SECURITY.md`](SECURITY.md). Pour signaler un problème de sécurité, uti
 Voir [`construire_appimage.md`](construire_appimage.md) et le script `construire_appimage.py`. Les tests automatiques sont dans `tests/auto` (`bash tests/auto/run_all.sh`).
 
 ## Licence
+
+Copyright © 2026 Joffrey Debail.
 
 Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la **licence publique générale GNU, version 3** (GPL-3.0), publiée par la Free Software Foundation. Il est distribué dans l'espoir qu'il soit utile, mais **sans aucune garantie**. Voir [`LICENSE`](LICENSE).
 

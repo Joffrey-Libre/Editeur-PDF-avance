@@ -25,7 +25,7 @@ The illustrated details are in the **user guide** (PDF, French and English), inc
    ```
 4. Double-click it, or run it in a terminal.
 
-To update: download the new version and replace the old one.
+Updates: at most once a day, the editor looks on GitHub for a newer version and announces it with a banner; the **Download** button fetches the new file into the folder you choose after checking its checksum, and you then replace the old file yourself. Nothing is downloaded without your click, and the check can be turned off in “About” (F1). This only exists from 0.1.14: before that, download the new version by hand.
 
 ## First launch
 
@@ -40,7 +40,6 @@ Tested in virtual machines on Debian 13, Kubuntu 26.04, Mageia 10, Manjaro, open
 ## What is not included
 
 - The **AI assistant** (reserved for the full Toolbox).
-- **Built-in updates**: download the AppImage again.
 - **Dolphin's right-click menu**: that is the Dolphin Toolbox's role.
 
 ## Security
@@ -52,6 +51,8 @@ See [`SECURITY.md`](SECURITY.md). To report a security issue, use the repository
 See [`construire_appimage.md`](construire_appimage.md) and the `construire_appimage.py` script. Automated tests are in `tests/auto` (`bash tests/auto/run_all.sh`).
 
 ## License
+
+Copyright © 2026 Joffrey Debail.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License, version 3** (GPL-3.0), published by the Free Software Foundation. It is distributed in the hope that it will be useful, but **without any warranty**. See [`LICENSE`](LICENSE).
 

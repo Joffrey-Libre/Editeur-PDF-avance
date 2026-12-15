@@ -1291,7 +1291,7 @@ class PdfPagePickerWindow(ScanMixin, CalibrationMixin, PrintMixin, CreateMixin, 
                 btn.setObjectName("utilityButton")
                 btn.setFlat(True)
                 btn.setCursor(Qt.CursorShape.PointingHandCursor)
-                set_tooltip(btn, "Une version plus récente est publiée. Cliquez pour la voir ; rien n'est installé sans votre accord.")
+                set_tooltip(btn, "Une version plus récente est publiée. Cliquez pour la voir ; rien n'est téléchargé ni installé sans votre accord.")
                 btn.clicked.connect(self.offer_update)
                 self.pending_version = version
                 self.show_update_banner(version)
@@ -1320,11 +1320,14 @@ class PdfPagePickerWindow(ScanMixin, CalibrationMixin, PrintMixin, CreateMixin, 
         row.setSpacing(8)
         label = QLabel(f"Nouvelle version {version} disponible. Si vous choisissez « Plus tard », "
                        "elle reste accessible dans « À propos » (F1), bouton « Rechercher une mise à jour ».")
+        direct = miseajour.MISE_A_JOUR_APPIMAGE and not miseajour.MISE_A_JOUR_INTEGREE
         label.setWordWrap(True)
-        set_tooltip(label, "Rien n'est installé sans votre accord. Ce message reviendra dans une semaine si la mise à jour n'est pas faite.")
+        set_tooltip(label, "Rien n'est téléchargé ni installé sans votre accord. Ce message reviendra dans une semaine si la mise à jour n'est pas faite.")
         row.addWidget(label, 1)
-        go = QPushButton("Mettre à jour")
-        set_tooltip(go, "Affiche les nouveautés puis, si vous acceptez, installe la nouvelle version. Vos réglages sont conservés.")
+        go = QPushButton("Télécharger" if direct else "Mettre à jour")
+        set_tooltip(go, "Affiche les nouveautés puis, si vous acceptez, télécharge la nouvelle version dans le dossier que vous choisissez "
+                        "après avoir vérifié son empreinte. L'éditeur actuel n'est pas modifié." if direct else
+                        "Affiche les nouveautés puis, si vous acceptez, installe la nouvelle version. Vos réglages sont conservés.")
         go.clicked.connect(self.offer_update)
         later = QPushButton("Plus tard")
         set_tooltip(later, "Ferme ce message. Vous pourrez toujours mettre à jour depuis « À propos » (F1).")

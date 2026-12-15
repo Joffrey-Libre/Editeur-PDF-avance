@@ -17,7 +17,8 @@ Si vous trouvez un problème de sécurité, merci de ne pas le publier tout de s
 
 ### Ce que le logiciel envoie sur le réseau
 
-- **Rien de lui-même** : l'AppImage ne cherche pas de mise à jour et n'envoie aucune statistique ni aucun identifiant.
+- **Une seule vérification automatique, une fois par jour au plus** : l'éditeur lit la page des versions publiées du projet sur GitHub (`api.github.com`, en HTTPS) pour annoncer une nouvelle version. Il n'envoie ni statistique, ni identifiant, ni compte, seulement la requête habituelle (votre adresse IP, le nom du programme). Elle se désactive en décochant « Vérifier une fois par jour » dans « À propos » (F1).
+- **Le téléchargement d'une mise à jour n'a lieu que si vous cliquez** sur « Télécharger ». Il n'accepte que les adresses de GitHub (HTTPS, redirections comprises) et que les fichiers de ce dépôt ; il refuse toute version publiée sans fichier `.sha256`, supprime le fichier si l'empreinte ne correspond pas ou s'il n'est pas une AppImage, et ne remplace jamais l'ancien fichier de lui-même.
 - **Le rapport de problème** n'est envoyé que si vous cliquez vous-même : le contenu est visible avant l'envoi, et les chemins, noms de fichiers, adresses et noms de machine sont masqués.
 
 ### Intégrité des versions
@@ -43,7 +44,8 @@ If you find a security problem, please do not publish it right away: use the rep
 
 ### What the software sends over the network
 
-- **Nothing on its own**: the AppImage does not check for updates and sends no statistics or identifier.
+- **One automatic check, at most once a day**: the editor reads the project's published releases page on GitHub (`api.github.com`, over HTTPS) to announce a new version. It sends no statistics, identifier or account, only the usual request (your IP address, the program name). It can be turned off by unticking “Check once a day” in “About” (F1).
+- **An update is downloaded only if you click** “Download”. It accepts only GitHub addresses (HTTPS, redirects included) and only files from this repository; it refuses any release published without a `.sha256` file, deletes the file if the checksum does not match or if it is not an AppImage, and never replaces the old file by itself.
 - **The problem report** is sent only if you click yourself: the content is visible before sending, and paths, file names, addresses and machine names are masked.
 
 ### Release integrity

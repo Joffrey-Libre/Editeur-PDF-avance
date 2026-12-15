@@ -174,6 +174,15 @@ c'est <b>facultatif</b>, cela demande <b>votre mot de passe administrateur</b>, 
 <h2 id="raccourci">Menu des applications et raccourci</h2>
 <p>Une AppImage n'est pas « installée » : à l'étape des composants, une case permet d'<b>ajouter une entrée au menu des applications</b> et un <b>raccourci sur le Bureau</b>. Si vous la décochez, rien n'est créé. Si vous déplacez le fichier AppImage, les lanceurs se corrigent seuls au lancement suivant. Le bouton <b>Désinstaller…</b> les retire.</p>
 
+<h2 id="miseajour">Mises à jour</h2>
+<p>Une fois par jour au plus, l'éditeur regarde sur GitHub si une version plus récente est publiée : c'est une simple lecture de la page des versions du projet, sans rien envoyer sur vous. Si c'est le cas, un bandeau apparaît en haut de la fenêtre.</p>
+<ul>
+<li><b>Télécharger</b> : l'éditeur affiche les nouveautés, puis, si vous acceptez, télécharge le nouveau fichier dans le dossier que vous choisissez (par défaut, celui de l'AppImage actuelle, pour qu'ils soient côte à côte). Il vérifie son empreinte (SHA-256) avec celle publiée : si elle manque ou ne correspond pas, le fichier est supprimé et rien n'est gardé.</li>
+<li><b>Plus tard</b> : le bandeau se ferme ; la mise à jour reste accessible dans « À propos » (F1), bouton « Rechercher une mise à jour ».</li>
+</ul>
+<p>Rien n'est téléchargé sans votre clic, et l'éditeur ne remplace jamais l'ancien fichier de lui-même : fermez-le, remplacez l'ancien fichier par le nouveau (ou gardez les deux), puis lancez-le. Vos réglages sont conservés.</p>
+<p>Pour ne plus jamais faire cette vérification, décochez « Vérifier une fois par jour » dans « À propos » (F1). La mise à jour ne marche qu'à partir de la version qui contient cette fonction : si vous avez une version plus ancienne, téléchargez la nouvelle à la main une première fois.</p>
+
 <h2 id="desinstaller">Désinstaller</h2>
 <p>Le bouton <b>Désinstaller…</b>, en bas de la fenêtre de l'éditeur, propose deux choses, que vous cochez séparément :</p>
 <ul>
@@ -190,7 +199,6 @@ c'est <b>facultatif</b>, cela demande <b>votre mot de passe administrateur</b>, 
 <h2 id="pasinclus">Ce qui n'est pas inclus</h2>
 <ul>
 <li>L'<b>assistant IA</b> (masquage, relecture et traduction assistés) : il demande un logiciel local supplémentaire (Ollama) et reste réservé à la Boîte à outils complète.</li>
-<li>La <b>mise à jour intégrée</b> : pour passer à une nouvelle version, téléchargez la nouvelle AppImage et remplacez l'ancienne.</li>
 <li>Le <b>menu clic droit de Dolphin</b> et le thème Plasma : voir le dernier chapitre.</li>
 </ul>
 <p class="retour"><a href="#sommaire">↑ Sommaire</a></p></section>
@@ -279,6 +287,15 @@ this is <b>optional</b>, it asks for <b>your administrator password</b>, and eve
 <h2 id="en-raccourci">Applications menu and shortcut</h2>
 <p>An AppImage is not “installed”: at the components step, a box lets you <b>add an entry to the applications menu</b> and a <b>shortcut on the Desktop</b>. If you untick it, nothing is created. If you move the AppImage file, the launchers fix themselves at the next launch. The <b>Uninstall…</b> button removes them.</p>
 
+<h2 id="en-miseajour">Updates</h2>
+<p>At most once a day, the editor looks on GitHub for a newer published version: this is a simple reading of the project's releases page, sending nothing about you. If there is one, a banner appears at the top of the window.</p>
+<ul>
+<li><b>Download</b>: the editor shows what is new then, if you agree, downloads the new file into the folder you choose (by default the current AppImage's folder, so they sit side by side). It checks its fingerprint (SHA-256) against the published one: if it is missing or does not match, the file is deleted and nothing is kept.</li>
+<li><b>Later</b>: the banner closes; the update stays available in “About” (F1), “Check for an update” button.</li>
+</ul>
+<p>Nothing is downloaded without your click, and the editor never replaces the old file by itself: close it, replace the old file with the new one (or keep both), then launch it. Your settings are kept.</p>
+<p>To never run this check, untick “Check once a day” in “About” (F1). Updating only works from the version that contains this feature: if you have an older version, download the new one by hand once.</p>
+
 <h2 id="en-desinstaller">Uninstalling</h2>
 <p>The <b>Uninstall…</b> button, at the bottom of the editor window, offers two things, which you tick separately:</p>
 <ul>
@@ -295,7 +312,6 @@ this is <b>optional</b>, it asks for <b>your administrator password</b>, and eve
 <h2 id="en-pasinclus">What is not included</h2>
 <ul>
 <li>The <b>AI assistant</b> (assisted hiding, proofreading and translation): it needs an extra local program (Ollama) and stays reserved for the full toolbox.</li>
-<li>The <b>built-in update</b>: to move to a new version, download the new AppImage and replace the old one.</li>
 <li>The <b>Dolphin right-click menu</b> and the Plasma theme: see the last chapter.</li>
 </ul>
 <p class="retour"><a href="#sommaire-en">↑ Contents</a></p></section>

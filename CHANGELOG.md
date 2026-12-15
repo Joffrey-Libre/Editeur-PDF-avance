@@ -2,6 +2,11 @@
 
 Numérotation : MAJEUR.MINEUR.CORRECTIF (0.x = version de test avant la 1.0).
 
+## 0.1.14
+
+- Annonce des nouvelles versions : un bandeau propose de les télécharger, avec vérification de l'empreinte (désactivable dans « À propos »).
+- New-version notice: a banner offers to download it, with a checksum check (can be turned off in "About").
+
 ## 0.1.13
 
 - Première publication : l'Éditeur de PDF avancé en un seul fichier (AppImage), pour toutes les distributions récentes.

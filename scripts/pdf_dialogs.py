@@ -1247,10 +1247,91 @@ def soutenir_projet(parent):
     dlg.exec()
 
 
+def telecharger_mise_a_jour(parent, version):
+    """Éditeur seul (AppImage) : demande le dossier d'enregistrement, télécharge la nouvelle version, vérifie son empreinte, dit où elle est.
+    Le téléchargement tourne en arrière-plan ; la fenêtre de progression permet de l'annuler. Rien ne remplace l'ancien fichier."""
+    import miseajour, threading
+    from PyQt6.QtCore import QTimer, QUrl
+    from PyQt6.QtGui import QDesktopServices
+    from PyQt6.QtWidgets import QProgressDialog
+    dossier = QFileDialog.getExistingDirectory(parent, "Où enregistrer la nouvelle version ?", miseajour.dossier_propose())
+    if not dossier:
+        return
+    miseajour.memoriser_dossier(dossier)
+    etat = {"recu": 0, "total": 0, "fin": False, "chemin": "", "erreur": "", "annule": False}
+
+    def progression(recu, total):
+        etat["recu"], etat["total"] = recu, total
+
+    def travail():
+        try:
+            etat["chemin"] = miseajour.telecharger(version, progression, lambda: etat["annule"], dossier)
+        except miseajour.ErreurTelechargement as e:
+            etat["erreur"] = str(e)
+        except Exception as e:                                # noqa: BLE001
+            etat["erreur"] = "Téléchargement impossible (%s)." % e
+        etat["fin"] = True
+
+    dlg = QProgressDialog("Téléchargement de la version %s…" % version, "Annuler", 0, 100, parent)
+    dlg.setWindowTitle("Mise à jour")
+    dlg.setMinimumDuration(0)
+    dlg.setAutoClose(False)
+    dlg.setAutoReset(False)
+    dlg.setValue(0)
+
+    def annuler():
+        etat["annule"] = True
+    dlg.canceled.connect(annuler)
+
+    def suivre():
+        if etat["fin"]:
+            dlg.close()
+            if etat["erreur"]:
+                if not etat["annule"]:
+                    QMessageBox.warning(parent, "Mise à jour", etat["erreur"])
+                return
+            dossier = os.path.dirname(etat["chemin"])
+            box = QMessageBox(parent)
+            box.setWindowTitle("Mise à jour")
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setText("La version %s est téléchargée et vérifiée.\n\nElle se trouve ici :\n%s\n\n"
+                        "Pour l'utiliser : fermez l'éditeur, remplacez l'ancien fichier par celui-ci (ou gardez les deux), "
+                        "puis lancez-le. Vos réglages sont conservés." % (version, etat["chemin"]))
+            ouvrir = box.addButton("Ouvrir le dossier", QMessageBox.ButtonRole.ActionRole)
+            box.addButton("Fermer", QMessageBox.ButtonRole.RejectRole)
+            box.exec()
+            if box.clickedButton() is ouvrir:
+                QDesktopServices.openUrl(QUrl.fromLocalFile(dossier))
+            return
+        if etat["total"] > 0:
+            dlg.setValue(min(99, int(100 * etat["recu"] / etat["total"])))
+        else:
+            dlg.setRange(0, 0)
+        QTimer.singleShot(200, suivre)
+    threading.Thread(target=travail, daemon=True).start()
+    QTimer.singleShot(200, suivre)
+    dlg.show()
+
+
 def proposer_mise_a_jour(parent, version):
-    """Propose la mise à jour ; si oui, l'éditeur se ferme et l'installeur permanent est relancé en mode Mise à jour."""
+    """Propose la mise à jour ; si oui, l'éditeur se ferme et l'installeur permanent est relancé en mode Mise à jour.
+    Éditeur seul (AppImage) : propose seulement de télécharger le nouveau fichier (vérifié), sans rien fermer ni remplacer."""
     import miseajour
     notes = miseajour.nouveautes()
+    if miseajour.MISE_A_JOUR_APPIMAGE and not miseajour.MISE_A_JOUR_INTEGREE:
+        texte = (f"La version {version} est disponible (vous avez la {APP_VERSION}).\n\n"
+                 "Voulez-vous la télécharger maintenant ? Vous choisirez le dossier d'enregistrement ; le fichier est vérifié "
+                 "avant d'être rangé. L'éditeur actuel n'est ni fermé ni modifié.")
+        if notes:
+            try:
+                import i18n
+                texte, titre_notes = i18n.tr(texte), i18n.tr("Nouveautés :")
+            except Exception:                                 # noqa: BLE001
+                titre_notes = "Nouveautés :"
+            texte += "\n\n" + titre_notes + "\n" + notes
+        if QMessageBox.question(parent, "Mise à jour disponible", texte) == QMessageBox.StandardButton.Yes:
+            telecharger_mise_a_jour(parent, version)
+        return
     texte = (f"La version {version} est disponible (vous avez la {APP_VERSION}).\n\n"
              "Voulez-vous la télécharger et l'installer maintenant ? Vos réglages sont conservés. "
              "L'éditeur va se fermer : pensez à enregistrer votre travail.")
@@ -1329,7 +1410,7 @@ class AboutDialog(QDialog):
             "formulaires), à imprimer ou à enregistrer en PDF.<br><br>"
             "<b>Composants utilisés</b><br>"
             "PyQt6, qpdf, Ghostscript, PyMuPDF, poppler, ImageMagick, SANE, Tesseract.<br><br>"
-            "Créé par Joffrey, avec l'aide de Claude (Anthropic).")
+            "Créé par Joffrey Debail, avec l'aide de Claude (Anthropic).")
         text.setWordWrap(True)
         text.setTextFormat(Qt.TextFormat.RichText)
         text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -1365,14 +1446,16 @@ class AboutDialog(QDialog):
             import projet, miseajour
         except ImportError:
             projet = miseajour = None
-        if miseajour is not None and miseajour.MISE_A_JOUR_INTEGREE and projet.DEPOT_GITHUB:
+        if miseajour is not None and miseajour.disponible() and projet.DEPOT_GITHUB:
             upd_btn = QPushButton("Rechercher une mise à jour")
-            set_tooltip(upd_btn, "Vérifie sur GitHub si une version plus récente est publiée. Rien n'est installé sans votre accord.")
+            set_tooltip(upd_btn, "Vérifie sur GitHub si une version plus récente est publiée. Rien n'est téléchargé ni installé sans votre accord.")
             upd_btn.clicked.connect(self.chercher_maj)
             second.addWidget(upd_btn)
-            self.cb_maj = QCheckBox("Vérifier une fois par semaine")
+            self.cb_maj = QCheckBox("Vérifier une fois par jour" if miseajour.MISE_A_JOUR_APPIMAGE else "Vérifier une fois par semaine")
             self.cb_maj.setChecked(miseajour.actif())
-            set_tooltip(self.cb_maj, "Au plus une vérification par semaine, discrète. Décochez pour ne plus jamais en faire.")
+            set_tooltip(self.cb_maj, "Au plus une vérification par jour, discrète (une simple lecture de la page des versions sur GitHub). Décochez pour ne plus jamais en faire."
+                        if miseajour.MISE_A_JOUR_APPIMAGE else
+                        "Au plus une vérification par semaine, discrète. Décochez pour ne plus jamais en faire.")
             self.cb_maj.toggled.connect(miseajour.regler_actif)
             second.addWidget(self.cb_maj)
         if projet is not None and projet.dons_actifs():
