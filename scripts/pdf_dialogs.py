@@ -1458,6 +1458,17 @@ class AboutDialog(QDialog):
                         "Au plus une vérification par semaine, discrète. Décochez pour ne plus jamais en faire.")
             self.cb_maj.toggled.connect(miseajour.regler_actif)
             second.addWidget(self.cb_maj)
+        try:
+            import proposition_boite
+            boite = proposition_boite.concernee()
+        except Exception:                                     # noqa: BLE001
+            boite = False
+        if boite:
+            boite_btn = QPushButton("Découvrir la Boîte à outils Dolphin")
+            set_tooltip(boite_btn, "Vous êtes sous KDE Plasma : la Boîte à outils Dolphin intègre cet éditeur au clic droit "
+                                   "de Dolphin, avec d'autres outils (images, vidéo, audio, assistant IA…).")
+            boite_btn.clicked.connect(lambda: proposition_boite.proposer(self))
+            second.addWidget(boite_btn)
         if projet is not None and projet.dons_actifs():
             don_btn = QPushButton("♥ Soutenir le projet (facultatif)")
             set_tooltip(don_btn, "Le logiciel est libre et gratuit, toutes les fonctions restent disponibles. "

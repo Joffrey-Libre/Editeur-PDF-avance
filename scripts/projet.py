@@ -11,6 +11,9 @@ EMAIL_SIGNALEMENT = "dolphintoolbox@netc.fr"
 # Dépôt GitHub « utilisateur/depot » : sert aux signalements (Issues) et à la recherche des mises à jour. Vide = rien.
 DEPOT_GITHUB = "Joffrey-Libre/Editeur-PDF-avance"
 
+# Dépôt de la Boîte à outils Dolphin (version complète pour KDE), proposée aux personnes sous KDE Plasma.
+DEPOT_BOITE = "Joffrey-Libre/Dolphin-Toolbox"
+
 # Liens pour soutenir le projet : liste de (nom affiché, adresse web). Vide = le cœur et la page de soutien n'apparaissent pas.
 # Exemple : [("PayPal", "https://paypal.me/votrenom"), ("Liberapay", "https://liberapay.com/votrenom")]
 # Volontairement vide pour la première publication : le cœur et la page de soutien n'apparaissent pas. À remplir quand les dons sont prêts.

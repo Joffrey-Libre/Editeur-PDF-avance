@@ -3536,6 +3536,11 @@ def main():
         pass
     window = PdfPagePickerWindow(pdf_path, initial_files)
     QTimer.singleShot(4000, window.start_update_check)
+    try:                    # sous KDE Plasma : présentation de la Boîte à outils Dolphin, une fois (2e lancement)
+        import proposition_boite
+        QTimer.singleShot(7000, lambda: proposition_boite.au_demarrage(window))
+    except ImportError:
+        pass
     if arret_brutal:
         QTimer.singleShot(2500, lambda: signalement.proposer_apres_plantage(window))
     code = 0

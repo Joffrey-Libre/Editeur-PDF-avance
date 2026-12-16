@@ -35,7 +35,7 @@ Un assistant détecte ce que votre ordinateur possède déjà (LibreOffice, scan
 
 L'AppImage demande une distribution récente (bibliothèque système glibc 2.38 ou plus) : Ubuntu 24.04 et dérivées (Linux Mint 22, Zorin OS, Kubuntu…), Debian 13, Fedora 39 ou plus, openSUSE Leap 16, Mageia 10, Arch Linux et Manjaro. Elle ne démarre pas sur les systèmes plus anciens (Debian 12, Ubuntu 22.04, Linux Mint 21…).
 
-Testée en machine virtuelle sur Debian 13, Kubuntu 26.04, Mageia 10, Manjaro, openSUSE Leap 16.1, Linux Mint 22.3 et Zorin OS. L'installation automatique des composants fonctionne sur les familles Fedora, Debian/Ubuntu, Mageia, openSUSE et Arch ; ailleurs, l'assistant affiche la liste à installer vous-même.
+Testée par l'auteur sur Fedora 44, Debian 13, Kubuntu 26.04, Mageia 10, Manjaro, openSUSE Leap 16.1, Linux Mint 22.3 et Zorin OS 18 ; par des utilisateurs sur Linux Mint 23, LMDE 7 et openSUSE Tumbleweed. L'installation automatique des composants fonctionne sur les familles Fedora, Debian/Ubuntu, Mageia, openSUSE et Arch ; ailleurs, l'assistant affiche la liste à installer vous-même.
 
 ## Ce qui n'est pas inclus
 
@@ -44,7 +44,7 @@ Testée en machine virtuelle sur Debian 13, Kubuntu 26.04, Mageia 10, Manjaro, o
 
 ## Sécurité
 
-Voir [`SECURITY.md`](SECURITY.md). Pour signaler un problème de sécurité, utilisez l'onglet **Security** du dépôt.
+L'éditeur n'exécute jamais les scripts contenus dans un PDF et retire à l'enregistrement les actions automatiques dangereuses (lancer un programme, script à l'ouverture…). Voir [`SECURITY.md`](SECURITY.md). Pour signaler un problème de sécurité, utilisez l'onglet **Security** du dépôt.
 
 ## Construire l'AppImage soi-même
 

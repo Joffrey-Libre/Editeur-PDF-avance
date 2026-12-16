@@ -165,6 +165,7 @@ c'est <b>facultatif</b>, cela demande <b>votre mot de passe administrateur</b>, 
 <p>Si vous choisissez <b>Ne pas installer</b>, ou si l'installation n'aboutit pas, une <b>fenêtre « Fonctions indisponibles »</b> liste en <b>gras</b> tout ce qui ne marchera pas, avec un <b>cadre rouge</b> pour les fonctions perdues en entier (import de documents, conversion en ODT, scanner, impression). L'éditeur se lance quand même, mais il ne peut pas fonctionner correctement sans ces composants. Tant qu'un composant manque, l'assistant revient au lancement suivant, directement à l'étape des composants.</p>
 <p>Composants concernés : <b>LibreOffice</b> (import de documents, conversion en ODT), <b>SANE</b> (numériser), <b>CUPS</b> (imprimer) et les <b>langues de la reconnaissance de texte</b> en plus du français et de l'anglais.</p>
 <p>L'installation automatique fonctionne sur les familles <b>Fedora</b>, <b>Debian / Ubuntu</b> (et dérivées, comme Linux Mint), <b>Mageia</b>, <b>openSUSE</b> et <b>Arch / Manjaro</b>. L'éditeur demande une distribution récente (par exemple Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 39 ou openSUSE Leap 16 au minimum). Sur une autre distribution, l'assistant affiche la liste des composants à installer vous-même avec votre gestionnaire de paquets, et un bouton pour la copier.</p>
+<p><b>Testé par l'auteur</b> : Fedora 44, Debian 13, Kubuntu 26.04, Linux Mint 22.3, Zorin OS 18, Mageia 10, Manjaro et openSUSE Leap 16.1. <b>Testé par des utilisateurs</b> : Linux Mint 23, LMDE 7 et openSUSE Tumbleweed.</p>
 
 <h2 id="ocrlangues">Langues de la reconnaissance de texte</h2>
 <p>Le <b>français</b> et l'<b>anglais</b> sont inclus. L'assistant propose une quarantaine d'autres langues ; vous pouvez en <b>cocher plusieurs</b>, par exemple pour un document bilingue, et chercher une langue en tapant son nom. Les langues cochées sont utilisées ensemble par tous les outils qui lisent du texte : conversion en ODT, <b>Corriger le texte</b>, <b>Copier le texte</b> et détection du sens des scans. Plus il y a de langues, plus la lecture est lente : ne cochez que celles dont vous avez besoin.</p>
@@ -210,6 +211,8 @@ def outro_fr():
 <p>Vous utilisez <b>KDE Plasma</b> ? La <b>Boîte à outils Dolphin</b> intègre le même éditeur directement dans votre gestionnaire de fichiers Dolphin, et ajoute de nombreuses fonctions à portée de clic droit.
 Elle est libre, gratuite, et son code est public :</p>
 <p style="text-align:center"><a href="{DEPOT}"><b>{DEPOT}</b></a></p>
+<p>Sous KDE Plasma, sur une distribution prise en charge, l'éditeur vous la présente une fois, au deuxième lancement, dans une fenêtre avec des images. Vous la retrouvez ensuite avec le bouton <b>Découvrir la Boîte à outils Dolphin</b> de la fenêtre « À propos ». Le bouton <b>Télécharger la Boîte à outils</b> récupère la dernière version et vérifie son empreinte ; rien n'est installé sans vous : vous décompressez le fichier puis lancez l'installation. La fenêtre indique aussi si votre ordinateur convient à l'assistant IA (8 Go de mémoire vive, une carte graphique avec 10 Go de mémoire vidéo et 30 Go libres sur le disque).</p>
+<figure style="width:62%"><img src="captures/54-boite-a-outils.png" alt="La présentation de la Boîte à outils Dolphin"><figcaption>La présentation de la Boîte à outils Dolphin, sous KDE Plasma (flèches pour faire défiler les images).</figcaption></figure>
 
 <h2 id="avantages">Ce que vous y gagnez en plus</h2>
 <ul>
@@ -278,6 +281,7 @@ this is <b>optional</b>, it asks for <b>your administrator password</b>, and eve
 <p>If you choose <b>Do not install</b>, or if the installation does not complete, an <b>“Unavailable features” window</b> lists in <b>bold</b> everything that will not work, with a <b>red frame</b> for the features lost entirely (importing documents, converting to ODT, scanning, printing). The editor still starts, but it cannot work properly without these components. As long as a component is missing, the assistant comes back at the next launch, straight at the components step.</p>
 <p>Components concerned: <b>LibreOffice</b> (importing documents, converting to ODT), <b>SANE</b> (scanning), <b>CUPS</b> (printing) and <b>text recognition languages</b> in addition to French and English.</p>
 <p>Automatic installation works on the <b>Fedora</b>, <b>Debian / Ubuntu</b> (and derivatives, such as Linux Mint), <b>Mageia</b>, <b>openSUSE</b> and <b>Arch / Manjaro</b> families. The editor needs a recent distribution (for example Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 39 or openSUSE Leap 16 at least). On any other distribution, the assistant shows the list of components to install yourself with your package manager, and a button to copy it.</p>
+<p><b>Tested by the author</b>: Fedora 44, Debian 13, Kubuntu 26.04, Linux Mint 22.3, Zorin OS 18, Mageia 10, Manjaro and openSUSE Leap 16.1. <b>Tested by users</b>: Linux Mint 23, LMDE 7 and openSUSE Tumbleweed.</p>
 
 <h2 id="en-ocrlangues">Text recognition languages</h2>
 <p><b>French</b> and <b>English</b> are included. The assistant offers about forty other languages; you can <b>tick several</b>, for example for a bilingual document, and search for a language by typing its name. The ticked languages are used together by every tool that reads text: conversion to ODT, <b>Correct text</b>, <b>Copy text</b> and scan orientation detection. The more languages there are, the slower the reading: tick only those you need.</p>
@@ -323,6 +327,8 @@ def outro_en():
 <p>Do you use <b>KDE Plasma</b>? The <b>Dolphin Toolbox</b> builds the same editor right into your Dolphin file manager, and adds many functions within a right-click.
 It is free, and its code is public:</p>
 <p style="text-align:center"><a href="{DEPOT}"><b>{DEPOT}</b></a></p>
+<p>Under KDE Plasma, on a supported distribution, the editor presents it to you once, at the second launch, in a window with pictures. You can find it again with the <b>Discover the Dolphin Toolbox</b> button in the “About” window. The <b>Download the Toolbox</b> button fetches the latest version and checks its checksum; nothing is installed without you: you unpack the file and start the installation. The window also says whether your computer is suitable for the AI assistant (8 GB of RAM, a graphics card with 10 GB of video memory and 30 GB free on the disk).</p>
+<figure style="width:62%"><img src="captures_en/54-boite-a-outils.png" alt="The Dolphin Toolbox presentation"><figcaption>The Dolphin Toolbox presentation, under KDE Plasma (arrows to scroll through the pictures).</figcaption></figure>
 
 <h2 id="en-avantages">What you gain on top</h2>
 <ul>

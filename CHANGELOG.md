@@ -2,6 +2,17 @@
 
 Numérotation : MAJEUR.MINEUR.CORRECTIF (0.x = version de test avant la 1.0).
 
+## 0.1.15
+
+- Formulaires repensés : champs en bleu clair, obligatoires signalés, compteur et « Champ vide suivant ».
+- Fill-in forms redesigned: light-blue fields, required fields flagged, counter and "Next empty field".
+- Sécurité renforcée : l'éditeur n'exécute jamais le JavaScript d'un PDF ; à l'enregistrement, il retire en plus les actions automatiques dangereuses (lancer un programme, script ou adresse qui s'ouvre tout seul). Les calculs des formulaires et les liens cliquables sont conservés.
+- Stronger security: the editor never runs a PDF's JavaScript; when saving, it also removes dangerous automatic actions (starting a program, a script or address that opens by itself). Form calculations and clickable links are kept.
+- Boîte à outils Dolphin présentée sous KDE Plasma (une fois, et dans « À propos »).
+- Dolphin Toolbox presented under KDE Plasma (once, and in "About").
+- Mode d'emploi mis à jour (distributions testées).
+- User guide updated (tested distributions).
+
 ## 0.1.14
 
 - Annonce des nouvelles versions : un bandeau propose de les télécharger, avec vérification de l'empreinte (désactivable dans « À propos »).
