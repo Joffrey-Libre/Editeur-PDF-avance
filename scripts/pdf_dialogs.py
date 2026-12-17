@@ -40,15 +40,6 @@ try:
 except ImportError:
     pdf_forms_ui = None          # sans lui, le bouton Formulaire n'apparaît pas
 
-try:
-    import pymupdf
-    HAS_PYMUPDF = True
-except ImportError:
-    try:
-        import fitz as pymupdf      # anciennes versions de PyMuPDF (ex. Ubuntu 24.04 : python3-fitz)
-        HAS_PYMUPDF = True
-    except ImportError:
-        HAS_PYMUPDF = False
 
 try:
     from PyQt6.QtWidgets import (
@@ -62,14 +53,10 @@ try:
     from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
 except ImportError:
     print("ERREUR: python3-pyqt6 n'est pas installé.", file=sys.stderr)
-    print("Cette copie de l'éditeur est incomplète : téléchargez de nouveau l'AppImage.", file=sys.stderr)
+    print(__import__("projet").CONSEIL_PYQT, file=sys.stderr)
     sys.exit(2)
+import projet                # Boîte à outils ou éditeur seul (AppImage) : textes propres à chacun
 
-try:
-    from PyQt6.QtSvg import QSvgRenderer
-    HAS_SVG = True
-except ImportError:      # icônes alors prises dans le thème d'icônes du système
-    HAS_SVG = False
 
 from pdf_ui import (
     APP_VERSION, ask_text, bg_call, set_tooltip,
@@ -329,7 +316,10 @@ class SignatureDialog(QDialog):
         ok = QPushButton("Enregistrer")
         ok.setObjectName("primary")
         ok.clicked.connect(dlg.accept)
-        row.addWidget(clear); row.addStretch(); row.addWidget(cancel); row.addWidget(ok)
+        row.addWidget(clear)
+        row.addStretch()
+        row.addWidget(cancel)
+        row.addWidget(ok)
         lay.addLayout(row)
         if dlg.exec() != QDialog.DialogCode.Accepted or not canvas.has_ink:
             return
@@ -1226,7 +1216,6 @@ class ShortcutsDialog(QDialog):
 
 def soutenir_projet(parent):
     """Fenêtre sobre : liens de soutien (facultatif). Aucune fonction n'en dépend."""
-    import projet
     from PyQt6.QtGui import QDesktopServices
     from PyQt6.QtCore import QUrl
     dlg = QDialog(parent)
@@ -1303,10 +1292,21 @@ def telecharger_mise_a_jour(parent, version):
             if box.clickedButton() is ouvrir:
                 QDesktopServices.openUrl(QUrl.fromLocalFile(dossier))
             return
+        try:
+            import i18n
+            virgule = i18n.langue() == "fr"
+        except Exception:                                     # noqa: BLE001
+            virgule = True
+        mo = lambda octets: ("%.1f" % (octets / 1048576)).replace(".", "," if virgule else ".")
         if etat["total"] > 0:
+            if dlg.maximum() != 100:
+                dlg.setRange(0, 100)                         # la taille est connue : barre de progression réelle
             dlg.setValue(min(99, int(100 * etat["recu"] / etat["total"])))
+            dlg.setLabelText("Téléchargement de la version %s : %s Mo sur %s Mo" % (version, mo(etat["recu"]), mo(etat["total"])))
         else:
             dlg.setRange(0, 0)
+            if etat["recu"]:
+                dlg.setLabelText("Téléchargement de la version %s : %s Mo reçus" % (version, mo(etat["recu"])))
         QTimer.singleShot(200, suivre)
     threading.Thread(target=travail, daemon=True).start()
     QTimer.singleShot(200, suivre)
@@ -1374,10 +1374,17 @@ class AboutDialog(QDialog):
         titles = QVBoxLayout()
         title = QLabel("Éditeur de PDF avancé")
         title.setObjectName("panelTitle")
-        f = title.font(); f.setPointSize(f.pointSize() + 5); f.setBold(True); title.setFont(f)
+        f = title.font()
+        f.setPointSize(f.pointSize() + 5)
+        f.setBold(True)
+        title.setFont(f)
         titles.addWidget(title)
-        titles.addWidget(QLabel(f"Boîte à outils Dolphin - version {APP_VERSION}"))
-        sub = QLabel("Menus clic droit pour KDE / Dolphin et éditeur de PDF.")
+        if projet.APPIMAGE:
+            titles.addWidget(QLabel(f"Version {APP_VERSION}"))
+            sub = QLabel("Éditeur de PDF complet, pour toutes les distributions Linux.")
+        else:
+            titles.addWidget(QLabel(f"Boîte à outils Dolphin - version {APP_VERSION}"))
+            sub = QLabel("Menus clic droit pour KDE / Dolphin et éditeur de PDF.")
         sub.setObjectName("subheader")
         titles.addWidget(sub)
         head.addLayout(titles)
@@ -1443,9 +1450,9 @@ class AboutDialog(QDialog):
         report_btn.clicked.connect(lambda: self.signaler())
         second.addWidget(report_btn)
         try:
-            import projet, miseajour
+            import miseajour
         except ImportError:
-            projet = miseajour = None
+            miseajour = None
         if miseajour is not None and miseajour.disponible() and projet.DEPOT_GITHUB:
             upd_btn = QPushButton("Rechercher une mise à jour")
             set_tooltip(upd_btn, "Vérifie sur GitHub si une version plus récente est publiée. Rien n'est téléchargé ni installé sans votre accord.")
@@ -1510,7 +1517,8 @@ class AboutDialog(QDialog):
             QMessageBox.information(
                 self, "Mode d'emploi",
                 "Le mode d'emploi (Mode-d-emploi.pdf) est introuvable.\n\n"
-                "Il est normalement fourni avec l'AppImage : téléchargez-la de nouveau pour le retrouver.")
+                + ("Il est normalement fourni avec l'AppImage : téléchargez-la de nouveau pour le retrouver." if projet.APPIMAGE else
+                   "Il se trouve normalement dans ~/Logiciels/dolphin-scripts/ : relancez install.sh pour le remettre en place."))
             return
         try:
             subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

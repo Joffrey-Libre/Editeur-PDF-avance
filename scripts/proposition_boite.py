@@ -238,8 +238,8 @@ DIAPOS = [
                        "chiffrer, générer une empreinte…"),
     ("boite-ia", "Un éditeur encore plus complet : l'assistant IA local résume vos documents, relit un scan et "
                  "traduit, sans rien envoyer sur Internet."),
-    ("boite-menu-video", "Images, vidéo, audio : conversions, extraction de l'audio, compression, directement "
-                         "depuis le clic droit."),
+    ("boite-menu-image", "Images : conversions (PNG, JPG, WEBP, GIF, ICO), redimensionnement, planche contact, "
+                         "directement depuis le clic droit."),
     ("boite-cd", "Extraction et gravure de CD audio, avec les titres et la pochette trouvés automatiquement."),
     ("boite-installeur", "Vous choisissez les fonctions à installer, et vous pouvez en ajouter ou en retirer plus tard."),
 ]

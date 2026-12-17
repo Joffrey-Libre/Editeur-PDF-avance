@@ -72,23 +72,27 @@ def fenetre_indisponibles(manquants, parent=None):
     v = QVBoxLayout(d)
     intro = QLabel("<p><b>" + _t("Sans ces composants, l’éditeur ne peut pas fonctionner correctement.") + "</b></p>"
                    "<p>" + _t("Il se lancera quand même, mais ce qui suit ne marchera pas :") + "</p>")
-    intro.setWordWrap(True); intro.setTextFormat(Qt.TextFormat.RichText)
+    intro.setWordWrap(True)
+    intro.setTextFormat(Qt.TextFormat.RichText)
     v.addWidget(intro)
     critiques = [t for c, t in lignes if c]
     autres = [t for c, t in lignes if not c]
     d.cadre_rouge = None
     if critiques:
-        cadre = QFrame(); cadre.setObjectName("cadreRouge")
+        cadre = QFrame()
+        cadre.setObjectName("cadreRouge")
         cadre.setStyleSheet("QFrame#cadreRouge { border: 2px solid #d32f2f; border-radius: 4px; }")
         lay = QVBoxLayout(cadre)
         titre = QLabel("<b style='color:#d32f2f'>" + _t("Fonctions perdues en entier :") + "</b>" + html_liste(critiques))
-        titre.setTextFormat(Qt.TextFormat.RichText); titre.setWordWrap(True)
+        titre.setTextFormat(Qt.TextFormat.RichText)
+        titre.setWordWrap(True)
         lay.addWidget(titre)
         v.addWidget(cadre)
         d.cadre_rouge = cadre
     if autres:
         a = QLabel("<p>" + _t("Fonctions limitées :") + "</p>" + html_liste(autres))
-        a.setTextFormat(Qt.TextFormat.RichText); a.setWordWrap(True)
+        a.setTextFormat(Qt.TextFormat.RichText)
+        a.setWordWrap(True)
         v.addWidget(a)
     pied = QLabel(_t("Cette fenêtre reviendra au prochain lancement tant que ces composants manquent. Vous pourrez les installer alors."))
     pied.setWordWrap(True)
@@ -108,7 +112,9 @@ def fenetre_journal(texte, parent=None):
     d.setWindowTitle(_t("Journal de l’installation"))
     d.setMinimumSize(600, 380)
     v = QVBoxLayout(d)
-    zone = QPlainTextEdit(); zone.setReadOnly(True); zone.setPlainText(texte)
+    zone = QPlainTextEdit()
+    zone.setReadOnly(True)
+    zone.setPlainText(texte)
     v.addWidget(zone, 1)
     bb = QDialogButtonBox()
     copier = bb.addButton(_t("Copier"), QDialogButtonBox.ButtonRole.ActionRole)
@@ -151,14 +157,17 @@ class Assistant:
         for nom in ("pdf-editor-icon.png", "installer-icon.png"):
             p = os.path.join(ICI, nom)
             if os.path.isfile(p):
-                d.setWindowIcon(QIcon(p)); pix = QPixmap(p); break
+                d.setWindowIcon(QIcon(p))
+                pix = QPixmap(p)
+                break
         haut = QVBoxLayout(d)
         entete = QHBoxLayout()
         logo = QLabel()
         if not pix.isNull():
             logo.setPixmap(pix.scaled(48, 48, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         entete.addWidget(logo)
-        self.titre = QLabel(); self.titre.setTextFormat(Qt.TextFormat.RichText)
+        self.titre = QLabel()
+        self.titre.setTextFormat(Qt.TextFormat.RichText)
         entete.addWidget(self.titre, 1)
         haut.addLayout(entete)
         self.pages = QStackedWidget()
@@ -175,18 +184,27 @@ class Assistant:
             "<p>" + _t("L’assistant repère ce qui est déjà présent et vous propose d’installer ce qui manque, à l’étape suivante.") + "</p>"
             "<p><b>" + _t("Tout reste désinstallable :") + "</b> " +
             _t("le bouton « Désinstaller… », en bas de la fenêtre de l’éditeur, retire les composants ajoutés et l’éditeur lui-même.") + "</p>")
-        p0.setWordWrap(True); p0.setTextFormat(Qt.TextFormat.RichText); p0.setAlignment(Qt.AlignmentFlag.AlignTop)
+        p0.setWordWrap(True)
+        p0.setTextFormat(Qt.TextFormat.RichText)
+        p0.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.pages.addWidget(p0)
 
         # ── Page 1 : Composants
-        p1 = QWidget(); l1 = QVBoxLayout(p1); l1.setContentsMargins(0, 0, 0, 0)
-        defil = QScrollArea(); defil.setWidgetResizable(True); defil.setFrameShape(QFrame.Shape.NoFrame)
-        interieur = QWidget(); li = QVBoxLayout(interieur)
+        p1 = QWidget()
+        l1 = QVBoxLayout(p1)
+        l1.setContentsMargins(0, 0, 0, 0)
+        defil = QScrollArea()
+        defil.setWidgetResizable(True)
+        defil.setFrameShape(QFrame.Shape.NoFrame)
+        interieur = QWidget()
+        li = QVBoxLayout(interieur)
         if self.auto:
             info = _t("Distribution détectée :") + f" <b>{nom_distribution}</b> ({gestionnaire})"
         else:
             info = _t("Votre système ({}) n’est pas reconnu pour une installation automatique. Installez ces composants avec le gestionnaire de paquets de votre distribution.").format(nom_distribution)
-        lab = QLabel("<p>" + info + "</p>"); lab.setTextFormat(Qt.TextFormat.RichText); lab.setWordWrap(True)
+        lab = QLabel("<p>" + info + "</p>")
+        lab.setTextFormat(Qt.TextFormat.RichText)
+        lab.setWordWrap(True)
         li.addWidget(lab)
         self.cases = {}
         for ident in ("office", "sane", "cups"):
@@ -208,12 +226,15 @@ class Assistant:
             self.cases[ident] = c
         titre_l = QLabel("<p><b>" + _t("Langues de la reconnaissance de texte") + "</b><br>" +
                          _t("Le français et l’anglais sont inclus. Cochez toutes les langues de vos documents (plusieurs possibles pour un texte bilingue) : plus il y en a, plus la lecture est lente.") + "</p>")
-        titre_l.setTextFormat(Qt.TextFormat.RichText); titre_l.setWordWrap(True)
+        titre_l.setTextFormat(Qt.TextFormat.RichText)
+        titre_l.setWordWrap(True)
         li.addWidget(titre_l)
-        self.recherche = QLineEdit(); self.recherche.setPlaceholderText(_t("Chercher une langue…"))
+        self.recherche = QLineEdit()
+        self.recherche.setPlaceholderText(_t("Chercher une langue…"))
         self.recherche.setToolTip(_t("Tapez le début du nom d’une langue pour la retrouver"))
         li.addWidget(self.recherche)
-        self.liste = QListWidget(); self.liste.setMinimumHeight(150)
+        self.liste = QListWidget()
+        self.liste.setMinimumHeight(150)
         choix = OL.lire() or (["fra"] if self._langue_interface() == "fr" else ["eng"])
         for code in OL.proposees(famille):
             it = QListWidgetItem()
@@ -237,7 +258,9 @@ class Assistant:
             self.case_raccourci.setChecked(not os.path.exists(marque))
             self.case_raccourci.setToolTip(_t("Crée l’entrée du menu et le raccourci sur le Bureau ; le bouton Désinstaller… les retire"))
             li.addWidget(self.case_raccourci)
-        self.lab_paquets = QLabel(); self.lab_paquets.setWordWrap(True); self.lab_paquets.setTextFormat(Qt.TextFormat.RichText)
+        self.lab_paquets = QLabel()
+        self.lab_paquets.setWordWrap(True)
+        self.lab_paquets.setTextFormat(Qt.TextFormat.RichText)
         li.addWidget(self.lab_paquets)
         li.addStretch(1)
         defil.setWidget(interieur)
@@ -245,23 +268,32 @@ class Assistant:
         self.pages.addWidget(p1)
 
         # ── Page 2 : Résumé
-        self.resume = QLabel(); self.resume.setWordWrap(True); self.resume.setTextFormat(Qt.TextFormat.RichText)
+        self.resume = QLabel()
+        self.resume.setWordWrap(True)
+        self.resume.setTextFormat(Qt.TextFormat.RichText)
         self.resume.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.resume.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        defil2 = QScrollArea(); defil2.setWidgetResizable(True); defil2.setFrameShape(QFrame.Shape.NoFrame)
+        defil2 = QScrollArea()
+        defil2.setWidgetResizable(True)
+        defil2.setFrameShape(QFrame.Shape.NoFrame)
         defil2.setWidget(self.resume)
         self.pages.addWidget(defil2)
 
         # ── Boutons
         bas = QHBoxLayout()
-        self.b_secondaire = QPushButton(); self.b_principal = QPushButton(); self.b_journal = QPushButton(_t("Voir le journal"))
+        self.b_secondaire = QPushButton()
+        self.b_principal = QPushButton()
+        self.b_journal = QPushButton(_t("Voir le journal"))
         self.b_journal.setToolTip(_t("Affiche le détail de l’installation, pour les plus curieux"))
         self.b_journal.hide()
         self.b_copier = QPushButton(_t("Copier la liste"))
         self.b_copier.setToolTip(_t("Copie la liste des paquets dans le presse-papiers"))
         self.b_copier.hide()
-        bas.addWidget(self.b_journal); bas.addWidget(self.b_copier); bas.addStretch(1)
-        bas.addWidget(self.b_secondaire); bas.addWidget(self.b_principal)
+        bas.addWidget(self.b_journal)
+        bas.addWidget(self.b_copier)
+        bas.addStretch(1)
+        bas.addWidget(self.b_secondaire)
+        bas.addWidget(self.b_principal)
         haut.addLayout(bas)
         self.b_principal.setDefault(True)
         self.b_principal.clicked.connect(self.suivant)
@@ -334,7 +366,8 @@ class Assistant:
         if self.auto and self.paquets_a_installer():
             self.b_principal.setText(_t("Installer"))
             self.b_principal.setToolTip(_t("Installe les composants cochés (mot de passe administrateur demandé)"))
-            self.b_secondaire.setText(_t("Ne pas installer")); self.b_secondaire.show()
+            self.b_secondaire.setText(_t("Ne pas installer"))
+            self.b_secondaire.show()
             self.b_secondaire.setToolTip(_t("Continuer sans ces composants : certaines fonctions ne marcheront pas"))
         else:
             self.b_principal.setText(_t("Suivant"))
@@ -345,11 +378,15 @@ class Assistant:
     # ── Navigation
     def aller(self, n):
         self.pages.setCurrentIndex(n)
-        self.b_journal.hide(); self.b_copier.hide(); self.b_secondaire.show()
+        self.b_journal.hide()
+        self.b_copier.hide()
+        self.b_secondaire.show()
         if n == 0:
             self.titre.setText("<h3>" + _t("Bienvenue dans l’Éditeur de PDF avancé") + "</h3>")
-            self.b_principal.setText(_t("Suivant")); self.b_principal.setToolTip(_t("Passer au choix des composants"))
-            self.b_secondaire.setText(_t("Quitter")); self.b_secondaire.setToolTip(_t("Fermer sans lancer l’éditeur"))
+            self.b_principal.setText(_t("Suivant"))
+            self.b_principal.setToolTip(_t("Passer au choix des composants"))
+            self.b_secondaire.setText(_t("Quitter"))
+            self.b_secondaire.setToolTip(_t("Fermer sans lancer l’éditeur"))
         elif n == 1:
             self.titre.setText("<h3>" + _t("Composants de votre ordinateur") + "</h3>")
             self._boutons_composants()

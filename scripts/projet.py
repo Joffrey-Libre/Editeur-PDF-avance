@@ -14,6 +14,15 @@ DEPOT_GITHUB = "Joffrey-Libre/Editeur-PDF-avance"
 # Dépôt de la Boîte à outils Dolphin (version complète pour KDE), proposée aux personnes sous KDE Plasma.
 DEPOT_BOITE = "Joffrey-Libre/Dolphin-Toolbox"
 
+# Édition du code : True = éditeur seul (AppImage). Même code que la Boîte à outils, seul ce fichier change.
+APPIMAGE = True
+
+# Numéro de version de l'AppImage (0.1.x), indépendant de celui de la Boîte à outils.
+VERSION_EDITION = "0.1.19"
+
+# Message affiché dans le terminal quand PyQt6 manque.
+CONSEIL_PYQT = "Cette copie de l'éditeur est incomplète : téléchargez de nouveau l'AppImage."
+
 # Liens pour soutenir le projet : liste de (nom affiché, adresse web). Vide = le cœur et la page de soutien n'apparaissent pas.
 # Exemple : [("PayPal", "https://paypal.me/votrenom"), ("Liberapay", "https://liberapay.com/votrenom")]
 # Volontairement vide pour la première publication : le cœur et la page de soutien n'apparaissent pas. À remplir quand les dons sont prêts.

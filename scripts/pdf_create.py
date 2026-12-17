@@ -30,7 +30,7 @@ try:
     from PyQt6.QtGui import QImageReader, QPainter, QPixmap
 except ImportError:
     print("ERREUR: python3-pyqt6 n'est pas installé.", file=sys.stderr)
-    print("Cette copie de l'éditeur est incomplète : téléchargez de nouveau l'AppImage.", file=sys.stderr)
+    print(__import__("projet").CONSEIL_PYQT, file=sys.stderr)
     sys.exit(2)
 
 from pdf_ui import Busy

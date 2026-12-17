@@ -14,12 +14,14 @@ try:
     from PyQt6.QtCore import Qt
 except ImportError:
     print("ERREUR: python3-pyqt6 n'est pas installé.", file=sys.stderr)
-    print("Cette copie de l'éditeur est incomplète : téléchargez de nouveau l'AppImage.", file=sys.stderr)
+    print(__import__("projet").CONSEIL_PYQT, file=sys.stderr)
     sys.exit(2)
 
 from pdf_ui import pump_events
-from pdf_render import (render_pages, render_pages_via_ghostscript, detect_image_dpi, short_path_id, get_pdf_page_count,
-                        render_pages_via_pdfimages, render_pages_via_pymupdf)
+from pdf_render import (
+    render_pages, render_pages_via_ghostscript, detect_image_dpi, short_path_id, get_pdf_page_count,
+    render_pages_via_pdfimages, render_pages_via_pymupdf
+)
 
 
 class ImportMixin:

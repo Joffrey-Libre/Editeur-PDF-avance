@@ -10,6 +10,8 @@ On KDE Plasma, the **[Dolphin Toolbox](https://github.com/Joffrey-Libre/Dolphin-
 
 Organize, clean up, annotate, fill in and protect your PDFs in a single window: page thumbnails and reordering, import of PDFs, images and documents, scanning, front/back merging, scan filters and straightening, cropping, eraser, highlighter, pen, text, signature, stamp, text correction, masking, page numbering, compression, password protection, printing, conversion to ODT, and text recognition (OCR) in French, English and about forty other languages.
 
+![A French Cerfa form filled in with the editor (fictitious values)](screenshots/formulaire-cerfa.png)
+
 The illustrated details are in the **user guide** (PDF, French and English), included in the AppImage and available with each release.
 
 ## Download and run

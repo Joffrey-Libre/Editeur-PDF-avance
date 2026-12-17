@@ -456,10 +456,17 @@ def installer():
             _constructeur(getattr(modu, nom), pos)
 
 
+def _appimage():
+    try:
+        import projet
+        return bool(projet.APPIMAGE)
+    except Exception:                                         # noqa: BLE001
+        return False
+
+
 def drapeau(code, largeur=36, hauteur=24):
     """Petite image du drapeau (« fr » ou « en »), dessinée ici : identique sur toutes les distributions, sans police ni fichier."""
-    from PyQt6.QtGui import QPixmap, QPainter, QColor, QPen, QPolygonF
-    from PyQt6.QtCore import Qt, QPointF
+    from PyQt6.QtGui import QPixmap, QPainter, QColor, QPen
     pix = QPixmap(largeur, hauteur)
     pix.fill(QColor("#ffffff"))
     p = QPainter(pix)
@@ -489,7 +496,10 @@ def selecteur_langue(parent=None):
     from PyQt6.QtGui import QIcon
     liste = QComboBox(parent)
     for code, nom in LANGUES:
-        liste.addItem(QIcon(drapeau(code)), nom, code)
+        if _appimage():
+            liste.addItem(QIcon(drapeau(code)), nom, code)
+        else:
+            liste.addItem(nom, code)
     liste.setCurrentIndex([c for c, _ in LANGUES].index(langue()))
     liste.setToolTip(tr("Langue des fenêtres. Le changement s'applique à la prochaine ouverture de l'outil."))
 

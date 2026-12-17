@@ -26,10 +26,10 @@ INSTALLEUR_PERMANENT = os.path.expanduser("~/Logiciels/dolphin-scripts/install.s
 INTERVALLE = 7 * 24 * 3600
 
 
-# Éditeur seul (AppImage) : pas de mise à jour qui lancerait l'installeur de la boîte à outils (MISE_A_JOUR_INTEGREE reste faux) ;
-# à la place, annonce + téléchargement vérifié du nouveau fichier (MISE_A_JOUR_APPIMAGE).
-MISE_A_JOUR_INTEGREE = False
-MISE_A_JOUR_APPIMAGE = True
+# Boîte à outils : la mise à jour relance l'installeur (MISE_A_JOUR_INTEGREE).
+# Éditeur seul (AppImage) : pas d'installeur ; annonce + téléchargement vérifié du nouveau fichier (MISE_A_JOUR_APPIMAGE).
+MISE_A_JOUR_APPIMAGE = bool(getattr(projet, "APPIMAGE", False))
+MISE_A_JOUR_INTEGREE = not MISE_A_JOUR_APPIMAGE
 
 # Une vérification par jour au plus pour l'AppImage ; le bandeau fermé (« Plus tard ») revient après 7 jours.
 INTERVALLE_VERIF = 24 * 3600 if MISE_A_JOUR_APPIMAGE else INTERVALLE

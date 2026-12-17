@@ -45,15 +45,6 @@ try:
 except ImportError:
     pdf_forms_ui = None          # sans lui, le bouton Formulaire n'apparaît pas
 
-try:
-    import pymupdf
-    HAS_PYMUPDF = True
-except ImportError:
-    try:
-        import fitz as pymupdf      # anciennes versions de PyMuPDF (ex. Ubuntu 24.04 : python3-fitz)
-        HAS_PYMUPDF = True
-    except ImportError:
-        HAS_PYMUPDF = False
 
 try:
     from PyQt6.QtWidgets import (
@@ -65,8 +56,9 @@ try:
     from PyQt6.QtGui import QFontDatabase
 except ImportError:
     print("ERREUR: python3-pyqt6 n'est pas installé.", file=sys.stderr)
-    print("Cette copie de l'éditeur est incomplète : téléchargez de nouveau l'AppImage.", file=sys.stderr)
+    print(__import__("projet").CONSEIL_PYQT, file=sys.stderr)
     sys.exit(2)
+import projet                # Boîte à outils ou éditeur seul (AppImage) : textes propres à chacun
 
 try:
     from PyQt6.QtSvg import QSvgRenderer
@@ -466,10 +458,20 @@ class Busy:
 # Toutes les couleurs de la feuille de style sont DÉDUITES de la palette : plus aucune couleur de fond codée en dur.
 # ────────────────────────────────────────────────────────────────────────
 THEME_FILE = os.path.expanduser("~/.config/dolphin-scripts/pdf_editor_theme.txt")
-THEME_MODES = (
-    ("light", "Clair"),
-    ("dark", "Sombre"),
-)
+# Boîte à outils (KDE) : « Automatique » garde exactement le style et la palette de KDE ; l'AppImage n'a que clair / sombre.
+THEME_MODES = ((() if projet.APPIMAGE else (("auto", "Automatique (thème KDE)"),)) +
+               (("light", "Clair"), ("dark", "Sombre")))
+
+
+
+def erreur_ignoree():
+    """Dans un « except » où l'éditeur continue volontairement : note l'erreur dans le journal détaillé (mode
+    « Enregistrer plus de détails » seulement). Sans effet sinon, et jamais d'exception."""
+    try:
+        import signalement
+        signalement.noter_erreur_ignoree()
+    except Exception:                                         # noqa: BLE001
+        pass
 
 
 def theme_du_systeme():
@@ -484,13 +486,16 @@ def theme_du_systeme():
 
 
 def load_theme_mode():
-    """Thème mémorisé : « light » ou « dark ». Sans choix mémorisé (ou ancien choix « auto »), celui du système."""
+    """Thème mémorisé. Boîte à outils : « auto » (par défaut), « light » ou « dark ».
+    AppImage : « light » ou « dark » ; sans choix mémorisé (ou ancien choix « auto »), celui du système."""
+    permis = tuple(k for k, _l in THEME_MODES)
+    defaut = permis[0] if not projet.APPIMAGE else None
     try:
         with open(THEME_FILE, encoding="utf-8") as fh:
             value = fh.read().strip()
     except OSError:
-        return theme_du_systeme()
-    return value if value in ("light", "dark") else theme_du_systeme()
+        return defaut or theme_du_systeme()
+    return value if value in permis else (defaut or theme_du_systeme())
 
 
 def save_theme_mode(mode):
@@ -533,8 +538,20 @@ def _forced_palette(dark):
     return p
 
 
+_SYSTEM_LOOK = {"palette": None, "style": None}
+
+
 def apply_theme_mode(app, mode):
-    """Style Fusion + palette claire ou sombre (toute valeur autre que « dark » donne le clair)."""
+    """« auto » (Boîte à outils) : on garde exactement le style et la palette de KDE ;
+    sinon style Fusion + palette claire ou sombre (toute valeur autre que « dark » donne le clair)."""
+    if _SYSTEM_LOOK["palette"] is None:
+        _SYSTEM_LOOK["palette"] = QPalette(app.palette())
+        _SYSTEM_LOOK["style"] = app.style().objectName()
+    if mode == "auto" and not projet.APPIMAGE:
+        if _SYSTEM_LOOK["style"] and app.style().objectName() != _SYSTEM_LOOK["style"]:
+            app.setStyle(_SYSTEM_LOOK["style"])
+        app.setPalette(_SYSTEM_LOOK["palette"])
+        return
     app.setStyle("Fusion")
     app.setPalette(_forced_palette(mode == "dark"))
 
@@ -805,4 +822,5 @@ def tool_icon(name, color_hex, size=28):
     return QIcon.fromTheme(ICON_THEME_NAMES.get(name, ""))
 
 
-APP_VERSION = "0.1.15"
+APP_VERSION = "0.13.219"
+APP_VERSION = projet.VERSION_EDITION or APP_VERSION     # AppImage : sa propre numérotation (0.1.x), donnée par son projet.py

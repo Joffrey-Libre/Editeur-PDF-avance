@@ -18,7 +18,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 
 try:
     from PyQt6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QRadioButton,
-                                 QDialogButtonBox, QButtonGroup, QWidget)
+                                 QDialogButtonBox, QButtonGroup)
     from PyQt6.QtCore import Qt, QTimer
     from PyQt6.QtGui import QIcon, QPixmap
 except ImportError:
@@ -37,9 +37,13 @@ def analyser(args):
     while i < len(args):
         a = args[i]
         if a == "--title" and i + 1 < len(args):
-            titre = args[i + 1]; i += 2; continue
+            titre = args[i + 1]
+            i += 2
+            continue
         if a in ("--msgbox", "--error", "--sorry", "--yesno", "--radiolist", "--passivepopup"):
-            action = a[2:]; params = args[i + 1:]; break
+            action = a[2:]
+            params = args[i + 1:]
+            break
         i += 1
     return titre, action, params
 
@@ -101,7 +105,8 @@ def message(titre, corps, pictogramme=None):
 def question(titre, corps):
     B = QDialogButtonBox.StandardButton
     d, bb, _ = fenetre(titre, corps, B.Yes | B.No)
-    bb.button(B.Yes).setText("Oui"); bb.button(B.No).setText("Non")
+    bb.button(B.Yes).setText("Oui")
+    bb.button(B.No).setText("Non")
     bb.button(B.Yes).setDefault(True)
     return 0 if d.exec() == QDialog.DialogCode.Accepted else 1
 

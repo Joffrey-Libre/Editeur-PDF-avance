@@ -71,6 +71,7 @@ l'installation a été signalée comme fonctionnelle par un utilisateur. Il faut
 la commande de paquets (<code>dnf</code> ou <code>apt</code>) et les noms de paquets : par exemple, pour les droits d'accès, <code>polkit</code> sous Fedora et Mageia, <code>pkexec</code> sous Debian et Ubuntu ; pour le chiffrement, <code>gnupg</code> sous Debian et <code>pinentry-qt5</code> ou <code>pinentry-qt6</code> sous Mageia. Kleopatra est facultatif : si le dépôt de la distribution ne la propose pas, l'installation continue sans elle et le chiffrement par mot de passe seul reste possible.</p>
 <p><b>Debian 13</b> : le composant <code>pkexec</code> n'est pas installé par défaut. Si besoin, l'assistant le signale dans une page jaune avec la commande à copier (<code>sudo apt install pkexec</code>) ; il peut aussi continuer sans, en demandant le mot de passe dans sa propre fenêtre.</p>
 <p>Sous Mageia, deux composants manquent dans les dépôts : <code>ocrmypdf</code> et <code>PyMuPDF</code>. L'éditeur de PDF fonctionne sans eux ; seuls l'entrée « OCR » du clic droit et les suggestions du profil dans les formulaires non éditables ne sont pas proposées. Pour les fonctions Vidéo, Audio et l'extraction de CD, <code>ffmpeg</code> vient du dépôt « Tainted » : activez-le dans le Centre de contrôle Mageia (« Gérer les sources de logiciels ») avant l'installation.</p>
+<p>Si un paquet n'existe pas dans les sources de logiciels de votre ordinateur (c'est possible si certaines sources sont désactivées), l'installation continue avec tout le reste : le résumé final indique les paquets manquants et la commande qui permet de vérifier vos sources (<code>dnf repo list --all</code> ou <code>apt policy</code>). Une fois les sources corrigées, relancez l'installeur : il ajoute ce qui manque.</p>
 </section>''')
 
     # ───────────────────────── 2. Installer
@@ -584,6 +585,7 @@ Le contenu des pages n'est pas modifié.</li>
 <p>Le bouton <b>Formulaire</b> (barre principale, visionneuse, ou clic droit sur une vignette puis « Remplir comme formulaire ») remplit un cerfa ou tout autre formulaire PDF.
 La fenêtre s'ouvre sur la page d'où vous venez.</p>
 {fig("17-formulaire.png", "Le remplissage d'un formulaire : champs prévus, profil, signature.")}
+{fig("18-formulaire-cerfa.png", "Un vrai formulaire Cerfa rempli (valeurs fictives) : champs en bleu clair, une lettre par case, compteur et « Champ vide suivant ».")}
 <h2>Deux sortes de formulaires</h2>
 <ul>
 <li><b>Avec champs prévus</b> (texte, cases à cocher, cases rondes, listes, une lettre par case) : cliquez dans un champ et écrivez directement, ou cochez (la barre d'espace coche aussi). La touche Tab passe au champ suivant.

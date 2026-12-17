@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construit l'AppImage de l'Éditeur de PDF avancé : Python autonome, PyQt6, PyMuPDF, ocrmypdf, Tesseract (toutes les langues),
 Poppler, qpdf, Ghostscript, ImageMagick et LibreOffice, avec leurs bibliothèques. Usage : python3 construire_appimage.py VERSION"""
-import sys, os, re, shutil, subprocess, sys, glob
+import sys, os, re, shutil, subprocess, glob
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(RACINE, "src") if os.path.isdir(os.path.join(RACINE, "src", "scripts")) else RACINE   # dépôt : tout à plat ; espace de travail : dossier src/

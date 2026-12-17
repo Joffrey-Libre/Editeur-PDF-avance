@@ -335,7 +335,9 @@ def griser(widget, opacite=0.45):
 
 def _exec(d):
     """Affiche une fenêtre au premier plan (KDE laisse sinon derrière une fenêtre sans parent) puis l'exécute."""
-    d.show(); d.raise_(); d.activateWindow()
+    d.show()
+    d.raise_()
+    d.activateWindow()
     return d.exec()
 
 
@@ -350,7 +352,9 @@ def _fenetre(titre, html, boutons, parent=None):
     for nom in ("pdf-editor-icon.png", "installer-icon.png"):
         p = os.path.join(ICI, nom)
         if os.path.isfile(p):
-            d.setWindowIcon(QIcon(p)); pix = QPixmap(p); break
+            d.setWindowIcon(QIcon(p))
+            pix = QPixmap(p)
+            break
     haut = QVBoxLayout(d)
     ligne = QHBoxLayout()
     logo = QLabel()
@@ -383,8 +387,10 @@ def fenetre_explication(manquants, famille, nom_distribution, parent=None):
     d, bb, haut = _fenetre(_t("Éditeur de PDF avancé"), html, None, parent)
     B = QDialogButtonBox.StandardButton
     if auto:
-        bb.addButton(B.Yes); bb.addButton(B.No)
-        bb.button(B.Yes).setText(_t("Oui")); bb.button(B.No).setText(_t("Non"))
+        bb.addButton(B.Yes)
+        bb.addButton(B.No)
+        bb.button(B.Yes).setText(_t("Oui"))
+        bb.button(B.No).setText(_t("Non"))
         bb.button(B.Yes).setDefault(True)
         bb.button(B.Yes).setToolTip(_t("Installer les composants manquants"))
         bb.button(B.No).setToolTip(_t("Continuer sans ces composants : cette fenêtre reviendra au prochain lancement"))
@@ -437,10 +443,14 @@ def executer(cmd, mode, mot_de_passe, parent, titre, intro, garder_ouvert=False)
     d.setWindowTitle(titre)
     d.setMinimumSize(560, 360)
     v = QVBoxLayout(d)
-    lab = QLabel(intro); lab.setWordWrap(True); v.addWidget(lab)
-    barre = QProgressBar(); barre.setRange(0, 0)
+    lab = QLabel(intro)
+    lab.setWordWrap(True)
+    v.addWidget(lab)
+    barre = QProgressBar()
+    barre.setRange(0, 0)
     v.addWidget(barre)
-    journal = QPlainTextEdit(); journal.setReadOnly(True)
+    journal = QPlainTextEdit()
+    journal.setReadOnly(True)
     v.addWidget(journal, 1)
     bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
     copier = bb.addButton(_t("Copier le journal"), QDialogButtonBox.ButtonRole.ActionRole)
@@ -466,7 +476,8 @@ def executer(cmd, mode, mot_de_passe, parent, titre, intro, garder_ouvert=False)
     def fini(code, _statut):
         lire()
         resultat["code"] = code
-        barre.setRange(0, 1); barre.setValue(1 if code == 0 else 0)
+        barre.setRange(0, 1)
+        barre.setValue(1 if code == 0 else 0)
         bb.button(QDialogButtonBox.StandardButton.Close).setEnabled(True)
         if code == 0 and not garder_ouvert:
             d.accept()
@@ -476,10 +487,12 @@ def executer(cmd, mode, mot_de_passe, parent, titre, intro, garder_ouvert=False)
     p.errorOccurred.connect(lambda _e: fini(-1, None) if resultat["code"] is None and p.state() == QProcess.ProcessState.NotRunning else None)
     p.start(cmd[0], cmd[1:])
     if mot_de_passe is not None:
-        p.write((mot_de_passe + "\n").encode()); p.closeWriteChannel()
+        p.write((mot_de_passe + "\n").encode())
+        p.closeWriteChannel()
     _exec(d)
     if p.state() != QProcess.ProcessState.NotRunning:
-        p.kill(); p.waitForFinished(2000)
+        p.kill()
+        p.waitForFinished(2000)
     return resultat["code"] == 0, journal.toPlainText()
 
 
@@ -498,31 +511,40 @@ def conseil_pkexec(famille):
 def _cadre_pkexec(commande):
     """Cadre jaune : pkexec est absent, voici la commande pour l'installer (ou continuer avec le mot de passe ci-dessous)."""
     from PyQt6.QtWidgets import QFrame, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QApplication
-    cadre = QFrame(); cadre.setObjectName("cadrepk")
+    cadre = QFrame()
+    cadre.setObjectName("cadrepk")
     cadre.setStyleSheet("QFrame#cadrepk{background:#fff4b8;border:2px solid #d9a400;border-radius:10px}"
                         "QFrame#cadrepk QLabel{background:transparent;color:#000000}")
-    v = QVBoxLayout(cadre); v.setContentsMargins(14, 10, 14, 10); v.setSpacing(6)
-    t = QLabel("<b>\u26a0 " + _t("Composant d'autorisation absent") + "</b>"); v.addWidget(t)
+    v = QVBoxLayout(cadre)
+    v.setContentsMargins(14, 10, 14, 10)
+    v.setSpacing(6)
+    t = QLabel("<b>\u26a0 " + _t("Composant d'autorisation absent") + "</b>")
+    v.addWidget(t)
     l = QLabel(_t("Sur ce système, le composant « pkexec » n'est pas installé. C'est lui qui permet d'ouvrir la fenêtre d'autorisation du système, sans que l'éditeur ne voie votre mot de passe. Sous Debian, il s'installe en ligne de commande : ouvrez un terminal, tapez la commande ci-dessous, puis relancez l'éditeur.")
-               ); l.setWordWrap(True); v.addWidget(l)
+               )
+    l.setWordWrap(True); v.addWidget(l)
     h = QHBoxLayout()
-    code = QLineEdit(commande); code.setReadOnly(True)
+    code = QLineEdit(commande)
+    code.setReadOnly(True)
     code.setStyleSheet("QLineEdit{background:#ffffff;color:#000000;border:1px solid #888;border-radius:6px;padding:6px;font-family:monospace}")
     h.addWidget(code, 1)
-    b = QPushButton(_t("Copier")); b.setToolTip(_t("Copie la commande dans le presse-papiers"))
+    b = QPushButton(_t("Copier"))
+    b.setToolTip(_t("Copie la commande dans le presse-papiers"))
     b.clicked.connect(lambda: (QApplication.clipboard().setText(commande), b.setText(_t("Copié ✓"))))
-    h.addWidget(b); v.addLayout(h)
+    h.addWidget(b)
+    v.addLayout(h)
     g = QLabel("<b>" + _t("Vous pouvez aussi continuer sans l'installer : saisissez le mot de passe ci-dessous.") + "</b>")
-    g.setWordWrap(True); v.addWidget(g)
+    g.setWordWrap(True)
+    v.addWidget(g)
     r = QLabel(_t("Dans ce cas, l'éditeur reçoit lui-même votre mot de passe. Il n'est ni enregistré ni envoyé ailleurs : il reste en mémoire le temps de l'installation, puis il est effacé. Le risque est donc faible, mais la fenêtre du système reste la solution la plus propre."))
-    r.setWordWrap(True); v.addWidget(r)
+    r.setWordWrap(True)
+    v.addWidget(r)
     return cadre
 
 
 def demander_mot_de_passe(famille, refuse=False, parent=None):
     """Fenêtre de saisie du mot de passe administrateur (repli quand pkexec est absent). Renvoie le texte ou None."""
-    from PyQt6.QtWidgets import QDialogButtonBox, QLineEdit, QLabel
-    qui = "root" if famille in ("mageia", "debian", "suse") else "administrateur"
+    from PyQt6.QtWidgets import QDialogButtonBox, QLineEdit
     conseil = conseil_pkexec(famille)
     intro = ("Saisissez le mot de passe administrateur : celui de root, ou le vôtre si sudo est configuré. Il n’est utilisé que pour cette installation, jamais enregistré."
              if conseil else
@@ -531,15 +553,19 @@ def demander_mot_de_passe(famille, refuse=False, parent=None):
     if refuse:
         html += f"<p><b>{_t('Mot de passe refusé : essayez de nouveau.')}</b></p>"
     d, bb, haut = _fenetre(_t("Éditeur de PDF avancé"), html, None, parent)
-    champ = QLineEdit(); champ.setEchoMode(QLineEdit.EchoMode.Password)
+    champ = QLineEdit()
+    champ.setEchoMode(QLineEdit.EchoMode.Password)
     champ.setToolTip(_t("Mot de passe administrateur"))
     haut.insertWidget(1, champ)
     if conseil:
         haut.insertWidget(1, _cadre_pkexec(conseil))
     B = QDialogButtonBox.StandardButton
-    bb.addButton(B.Ok).setText(_t("Valider")); bb.addButton(B.Cancel).setText(_t("Annuler"))
-    bb.button(B.Ok).clicked.connect(d.accept); bb.button(B.Cancel).clicked.connect(d.reject)
-    bb.button(B.Ok).setDefault(True); champ.returnPressed.connect(d.accept)
+    bb.addButton(B.Ok).setText(_t("Valider"))
+    bb.addButton(B.Cancel).setText(_t("Annuler"))
+    bb.button(B.Ok).clicked.connect(d.accept)
+    bb.button(B.Cancel).clicked.connect(d.reject)
+    bb.button(B.Ok).setDefault(True)
+    champ.returnPressed.connect(d.accept)
     champ.setFocus()
     return champ.text() if _exec(d) == 1 and champ.text() else None
 
@@ -612,7 +638,8 @@ def plan_retrait(gestionnaire, paquets):
     a_retirer, conserves = [], []
     for p in paquets:
         if p in PROTEGES:
-            conserves.append((p, "utilisé par d'autres logiciels (impression, scanner)")); continue
+            conserves.append((p, "utilisé par d'autres logiciels (impression, scanner)"))
+            continue
         try:
             if gestionnaire == "apt":
                 r = subprocess.run(["apt-get", "-s", "remove", p], capture_output=True, text=True, timeout=60,
@@ -676,7 +703,8 @@ def retirer_editeur(propres, partages, appimage):
     n = 0
     for d in propres:
         if os.path.realpath(d).startswith(os.path.expanduser("~") + os.sep) and os.path.basename(d) == "editeur-pdf-avance":
-            sh.rmtree(d, ignore_errors=True); n += 1
+            sh.rmtree(d, ignore_errors=True)
+            n += 1
     for f in partages:
         try: os.remove(f); n += 1
         except OSError: pass
@@ -692,7 +720,7 @@ def retirer_editeur(propres, partages, appimage):
 
 def desinstaller(parent=None):
     """Fenêtre « Désinstaller » : composants ajoutés et/ou éditeur lui-même."""
-    from PyQt6.QtWidgets import QCheckBox, QDialogButtonBox, QMessageBox, QDialog, QApplication
+    from PyQt6.QtWidgets import QCheckBox, QDialogButtonBox, QMessageBox, QDialog
     famille, gestionnaire, nom = detecter_distribution()
     ajoutes = paquets_ajoutes() if famille != "inconnue" else []
     propres, partages, appimage = elements_editeur()
@@ -709,7 +737,8 @@ def desinstaller(parent=None):
         griser(case_c)
         info_c = _t("aucun composant n’a été ajouté par l’éditeur")
     from PyQt6.QtWidgets import QLabel
-    lc = QLabel("<i>" + info_c + "</i>"); lc.setWordWrap(True)
+    lc = QLabel("<i>" + info_c + "</i>")
+    lc.setWordWrap(True)
     if not ajoutes:
         griser(lc, 0.7)
     case_e = QCheckBox(_t("Supprimer l’éditeur lui-même (fichier AppImage, réglages et cache)"))
@@ -723,10 +752,12 @@ def desinstaller(parent=None):
     for w in (case_c, lc, case_e, le):
         haut.insertWidget(haut.count() - 1, w)
     B = QDialogButtonBox.StandardButton
-    bb.addButton(B.Ok).setText(_t("Désinstaller")); bb.addButton(B.Cancel).setText(_t("Annuler"))
+    bb.addButton(B.Ok).setText(_t("Désinstaller"))
+    bb.addButton(B.Cancel).setText(_t("Annuler"))
     bb.button(B.Ok).setToolTip(_t("Retire ce qui est coché, après une dernière confirmation"))
     bb.button(B.Cancel).setToolTip(_t("Ne rien retirer"))
-    bb.button(B.Ok).clicked.connect(d.accept); bb.button(B.Cancel).clicked.connect(d.reject)
+    bb.button(B.Ok).clicked.connect(d.accept)
+    bb.button(B.Cancel).clicked.connect(d.reject)
     if _exec(d) != QDialog.DialogCode.Accepted or not (case_c.isChecked() or case_e.isChecked()):
         return
     retirables, conserves = ([], [])
@@ -810,9 +841,9 @@ def contenu_desktop(appimage, icone):
 def creer_raccourcis(appimage):
     """Menu des applications + Bureau. Renvoie la liste des fichiers créés."""
     import shutil as sh
-    h = os.path.expanduser("~")
     menu, icone, bureau = (fichiers_raccourcis() + [""])[:3]
-    os.makedirs(os.path.dirname(menu), exist_ok=True); os.makedirs(os.path.dirname(icone), exist_ok=True)
+    os.makedirs(os.path.dirname(menu), exist_ok=True)
+    os.makedirs(os.path.dirname(icone), exist_ok=True)
     source = os.path.join(ICI, "pdf-editor-icon.png")
     if os.path.isfile(source):
         sh.copyfile(source, icone)
@@ -851,16 +882,19 @@ def proposer_raccourcis(parent=None):
             f"<p>{_t('L’éditeur apparaîtra dans le menu des applications, avec son icône, et un raccourci sera placé sur le Bureau. Rien d’autre n’est modifié, et le Désinstaller… les retire.')}</p>")
     d, bb, _ = _fenetre(_t("Éditeur de PDF avancé"), html, None, parent)
     B = QDialogButtonBox.StandardButton
-    bb.addButton(B.Yes).setText(_t("Oui")); bb.addButton(B.No).setText(_t("Non"))
+    bb.addButton(B.Yes).setText(_t("Oui"))
+    bb.addButton(B.No).setText(_t("Non"))
     bb.button(B.Yes).setToolTip(_t("Crée l’entrée du menu et le raccourci sur le Bureau"))
     bb.button(B.No).setToolTip(_t("Ne rien créer ; cette question ne sera plus posée"))
-    bb.button(B.Yes).clicked.connect(d.accept); bb.button(B.No).clicked.connect(d.reject)
+    bb.button(B.Yes).clicked.connect(d.accept)
+    bb.button(B.No).clicked.connect(d.reject)
     bb.button(B.Yes).setDefault(True)
     try:
         if _exec(d) == QDialog.DialogCode.Accepted:
             creer_raccourcis(app)
         else:
-            os.makedirs(dossier_donnees(), exist_ok=True); open(marque, "w").close()
+            os.makedirs(dossier_donnees(), exist_ok=True)
+            open(marque, "w").close()
     except OSError:
         pass
 
@@ -883,7 +917,8 @@ def traductions_qt():
         for dossier in dossiers:
             t = QTranslator(QCoreApplication.instance())
             if os.path.isdir(dossier) and t.load(nom, dossier):
-                QCoreApplication.installTranslator(t); charge = True
+                QCoreApplication.installTranslator(t)
+                charge = True
                 break
     return charge
 

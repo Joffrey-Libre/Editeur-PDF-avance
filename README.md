@@ -10,6 +10,8 @@ Sous KDE Plasma, la **[Boîte à outils Dolphin](https://github.com/Joffrey-Libr
 
 Organiser, nettoyer, annoter, remplir et protéger vos PDF dans une seule fenêtre : miniatures et réordonnancement des pages, import de PDF, d'images et de documents, numérisation au scanner, fusion recto/verso, filtres et redressement des scans, rognage, gomme, surlignage, stylo, texte, signature, tampon, correction de texte, masquage, numérotation des pages, compression, protection par mot de passe, impression, conversion en ODT, reconnaissance de texte (OCR) en français, en anglais et en une quarantaine d'autres langues.
 
+![Un formulaire Cerfa rempli dans l'éditeur (valeurs fictives)](screenshots/formulaire-cerfa.png)
+
 Le détail, illustré, est dans le **mode d'emploi** (PDF, français et anglais), inclus dans l'AppImage et disponible avec chaque version.
 
 ## Télécharger et lancer
