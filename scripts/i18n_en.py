@@ -1239,6 +1239,8 @@ CATALOGUE = {
     'Version {}': 'Version {}',
     'Éditeur de PDF complet, pour toutes les distributions Linux.': 'A complete PDF editor, for all Linux distributions.',
     'Images : conversions (PNG, JPG, WEBP, GIF, ICO), redimensionnement, planche contact, directement depuis le clic droit.': 'Images: conversions (PNG, JPG, WEBP, GIF, ICO), resizing, contact sheet, straight from the right-click menu.',
+    'Imprimer la page affichée': 'Print the page shown',
+    "Imprime la page telle qu'elle apparaît ici (Ctrl+P).": 'Prints the page as it appears here (Ctrl+P).',
     'Atténue le verso qui se voit à travers la feuille. Les traits droits longs (tableaux, cadres) et le texte sont protégés. 0 = aucun effet.': 'Fades the back side showing through the sheet. Long straight lines (tables, frames) and the text are protected. 0 = no effect.',
     "<b>Conserver</b> : la couleur du papier n'est pas touchée.<br><b>Uniformiser</b> : le papier de toutes les pages prend la couleur de la page choisie à côté (utile quand quelques feuilles ont une autre teinte).<br><b>Blanc</b> : le papier devient blanc sur toutes les pages (économise l'encre à l'impression).": '<b>Keep</b>: the paper colour is not touched.<br><b>Make uniform</b>: the paper of all pages takes the colour of the page chosen beside it (useful when a few sheets have another tint).<br><b>White</b>: the paper becomes white on all pages (saves ink when printing).',
     'Toutes les pages prennent la couleur de papier de la page choisie ici.': 'All pages take the paper colour of the page chosen here.',

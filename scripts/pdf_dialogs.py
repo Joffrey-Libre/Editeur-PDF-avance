@@ -1110,6 +1110,7 @@ SHORTCUT_SECTIONS = [
         ("R", "Pivoter la page de 90°", ["R"]),
         ("Ctrl + Z", "Annuler la dernière action", ["Ctrl+Z"]),
         ("Ctrl + Maj + Z", "Rétablir", ["Ctrl+Shift+Z"]),
+        ("Ctrl + P", "Imprimer la page affichée", ["Ctrl+P"]),
         ("Ctrl + + / Ctrl + −", "Zoom avant / arrière", ["Ctrl++", "Ctrl+=", "Ctrl+-"]),
         ("Ctrl + molette", "Zoom", []),
         ("Ctrl + 0", "Ajuster la page à la fenêtre", ["Ctrl+0"]),

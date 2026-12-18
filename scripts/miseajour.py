@@ -148,7 +148,7 @@ def reporter_bandeau(version):
 def nouveautes():
     """Nouveautés de la dernière version connue, dans la langue de l'interface. La page de publication contient le texte
     français, puis une ligne « --- », puis le texte anglais ; un texte sans séparateur est rendu tel quel."""
-    texte = str(_etat().get("notes", "") or "").replace("\r", "").strip()
+    texte = str(_etat().get("notes", "") or "").replace("\r", "").replace("**", "").strip()   # gras GitHub : texte simple ici
     parties = [p.strip() for p in re.split(r"\n-{3,}\n", texte) if p.strip()]
     if len(parties) < 2:
         return texte

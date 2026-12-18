@@ -2,6 +2,13 @@
 
 Numérotation : MAJEUR.MINEUR.CORRECTIF (0.x = version de test avant la 1.0).
 
+## 0.1.21
+
+- **BUG** : dans l'AppImage, la liste des imprimantes restait vide (la Boîte à outils n'est pas concernée). Corrigé : les imprimantes installées apparaissent de nouveau.
+- Visionneuse : le raccourci Ctrl+P imprime la page affichée.
+- **BUG**: in the AppImage, the printer list stayed empty (the Dolphin Toolbox is not affected). Fixed: installed printers show up again.
+- Viewer: the Ctrl+P shortcut prints the page shown.
+
 ## 0.1.19
 
 - Code nettoyé et réorganisé : un seul code pour la Boîte à outils et l'AppImage.
