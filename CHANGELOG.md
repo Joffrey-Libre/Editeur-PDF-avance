@@ -2,6 +2,11 @@
 
 Numérotation : MAJEUR.MINEUR.CORRECTIF (0.x = version de test avant la 1.0).
 
+## 0.1.32
+
+- Reconnaissance de texte (OCR) : corrigée sur les distributions qui n'ont pas la même version de Ghostscript (Fedora…).
+- Text recognition (OCR): fixed on distributions with a different Ghostscript version (Fedora…).
+
 ## 0.1.31
 
 - Fenêtres : boutons Réduire et Agrandir sur tous les bureaux (Cinnamon, GNOME…).

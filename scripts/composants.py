@@ -50,7 +50,7 @@ def env_systeme():
         ld = _hors_appimage(env.get("LD_LIBRARY_PATH", ""))
         if ld: env["LD_LIBRARY_PATH"] = ld
         else: env.pop("LD_LIBRARY_PATH", None)
-        for k in ("PYTHONHOME", "PYTHONPATH", "QT_PLUGIN_PATH", "TESSDATA_PREFIX", "GS_LIB", "MAGICK_CONFIGURE_PATH",
+        for k in ("PYTHONHOME", "PYTHONPATH", "QT_PLUGIN_PATH", "TESSDATA_PREFIX", "GS_LIB", "GS_OPTIONS", "MAGICK_CONFIGURE_PATH",
                   "MAGICK_CODER_MODULE_PATH", "MAGICK_FILTER_MODULE_PATH"):
             env.pop(k, None)
     return env
