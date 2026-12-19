@@ -170,6 +170,8 @@ class PageViewer(GommeMixin, TexteMixin, IaMixin, QDialog):
     def __init__(self, window, entry_id):
         """Visionneuse ouverte sur la page entry_id de la fenêtre principale `window`."""
         super().__init__(window)
+        # Réduire / agrandir aussi hors de KDE (Cinnamon, GNOME… n'ajoutent ces boutons qu'aux fenêtres qui les demandent)
+        self.setWindowFlags(self.windowFlags() | Qt.WindowType.WindowMinMaxButtonsHint)
         self.win = window
         self.entry_id = entry_id
         self.base_pix = None
