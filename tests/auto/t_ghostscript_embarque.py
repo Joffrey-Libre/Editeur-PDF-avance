@@ -1,6 +1,8 @@
 """AppImage : Ghostscript embarqué trouve ses fichiers de démarrage dans le dossier à son numéro de version, même quand la
 distribution a une autre version (signalé sur Fedora : « Can't find initialization file gs_init.ps », OCR en échec)."""
-import os, re, subprocess, tempfile
+import os
+import subprocess
+import tempfile
 ICI = os.path.dirname(os.path.abspath(__file__))
 ok = lambda c, t: print(("OK  " if c else "ÉCHEC"), t)
 racine = os.path.dirname(os.path.dirname(ICI))
