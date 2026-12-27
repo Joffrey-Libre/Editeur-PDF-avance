@@ -20,7 +20,9 @@ import urllib.request
 import projet
 
 CONFIG = os.path.expanduser("~/.config/dolphin-scripts")
-FICHIER_ETAT = os.path.join(CONFIG, "miseajour.json")       # {"derniere": horodatage, "version": "x.y.z", "url": "…"}
+# {"derniere": horodatage, "version": "x.y.z", "url": "…"} ; un fichier par logiciel : avec un seul, sur un ordinateur qui a les
+# deux, l'éditeur seul annonçait le numéro de la Boîte à outils (et inversement).
+FICHIER_ETAT = os.path.join(CONFIG, "miseajour-editeur.json" if projet.APPIMAGE else "miseajour.json")
 FICHIER_DESACTIVE = os.path.join(CONFIG, "pas-de-recherche-maj.txt")
 INSTALLEUR_PERMANENT = os.path.expanduser("~/Logiciels/dolphin-scripts/install.sh")
 INTERVALLE = 7 * 24 * 3600

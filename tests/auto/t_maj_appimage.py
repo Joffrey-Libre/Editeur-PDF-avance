@@ -19,6 +19,14 @@ appels = []; miseajour.interroger = lambda *a, **k: appels.append(1) or ("9.9.9"
 ok(miseajour.verifier("0.1.0") is None and not appels, "désactivé : aucune requête réseau")
 miseajour.regler_actif(True)
 
+# --- la Boîte à outils installée à côté : son numéro ne doit jamais être annoncé par l'éditeur
+import json
+with open(os.path.join(miseajour.CONFIG, "miseajour.json"), "w", encoding="utf-8") as f:
+    json.dump({"derniere": time.time(), "version": "0.13.241", "url": "https://github.com/x"}, f)
+miseajour.interroger = lambda *a, **k: None
+ok(miseajour.verifier("0.1.14") is None, "version de la Boîte à outils connue sur ce PC : ignorée")
+miseajour._ecrire({})
+
 # --- fausse réponse de l'API : une fois par jour
 NOM = "Editeur-PDF-avance-0.1.99-x86_64.AppImage"
 fich = {NOM: "https://github.com/%s/releases/download/v0.1.99/%s" % (projet.DEPOT_GITHUB, NOM)}
